@@ -1,5 +1,5 @@
 import { PlayerModel } from "../models/player-model";
-import { findAllPlayers, findPlayerById, insertPlayer } from "../repositories/players-repository";
+import { deleteOnePlayer, findAllPlayers, findPlayerById, insertPlayer } from "../repositories/players-repository";
 import * as HttpResponse from "../utils/http-helper";
 
 
@@ -41,4 +41,13 @@ export const createPlayerService = async (player: PlayerModel) => {
     }
 
     return response;
+}
+
+export const deletePlayerService = async (id: number) => {
+    let response = null;
+
+    await deleteOnePlayer(id);
+    response = HttpResponse.ok({ message: "Player deleted successfully" });
+    
+    return response; 
 }

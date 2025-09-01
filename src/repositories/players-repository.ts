@@ -512,3 +512,11 @@ export const findPlayerById = async (id: number): Promise<PlayerModel | null> =>
 export const insertPlayer = async (player: PlayerModel): Promise<void> => {
     database.push(player);
 }
+
+export const deleteOnePlayer = async (id: number) => {
+    const index = database.findIndex((p) => p.id === id);
+
+    if(index !== -1){
+        database.splice(index, 1);
+    }
+}
